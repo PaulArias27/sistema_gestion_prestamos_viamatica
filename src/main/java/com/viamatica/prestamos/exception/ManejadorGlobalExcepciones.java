@@ -2,6 +2,7 @@
 package com.viamatica.prestamos.exception;
 
 import java.time.LocalDateTime;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -44,6 +45,20 @@ public class ManejadorGlobalExcepciones {
 	    return ResponseEntity
 	            .status(HttpStatus.NOT_FOUND)
 	            .body(respuesta);
+	}
+	
+	@ExceptionHandler(CodigoEquipoDuplicadoException.class)
+	public ResponseEntity<Map<String, Object>> manejarCodigoEquipoDuplicado(
+			CodigoEquipoDuplicadoException ex){
+		
+		Map<String, Object> respuesta = new LinkedHashMap<>();
+		
+		respuesta.put("fecha", LocalDateTime.now());
+		respuesta.put("estado", HttpStatus.CONFLICT.value());
+		respuesta.put("error", "Conflicto");
+		respuesta.put("mensaje", ex.getMessage());
+		
+		return ResponseEntity.status(HttpStatus.CONFLICT).body(respuesta);
 	}
 
 }
